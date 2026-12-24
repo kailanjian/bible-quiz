@@ -10,6 +10,9 @@ Reveal the answer, then self-grade: **Got it / Partly (0.5) / Missed**. An optio
 - Opt-in **Focus mode**: weights unseen 3 / last Missed 4 / last Partly 2 / else 1, sampled without replacement (Efraimidis-Spirakis).
 - Filters: testament, originals only. Retry-missed and missed-list quizzes. Injectable rng for tests.
 
+## Daily quiz
+`js/daily.js` ranks questions by `hash(date|id)` and takes 10; the date is in America/Los_Angeles. No server. `email/Code.gs` (Google Apps Script, time trigger, sends via Gmail) duplicates the pick and wording; `tests/daily.test.mjs` checks they match.
+
 ## Originals marker
 Items with `original: true` always show `*` (quiz, results, history, missed list) plus screen-reader text ("from your diagnostic test").
 
